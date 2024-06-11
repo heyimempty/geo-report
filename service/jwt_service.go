@@ -1,10 +1,9 @@
-package utils
+package service
 
 import (
 	"errors"
 	"fmt"
 	"geo_report_api/entities"
-	"geo_report_api/service"
 	"os"
 	"strconv"
 	"strings"
@@ -74,7 +73,7 @@ func CurrentUser(context *gin.Context) entities.User {
 	claims, _ := token.Claims.(jwt.MapClaims)
 	userId := uint64(claims["id"].(float64))
 
-	user, err := service.GetUser(userId)
+	user, err := GetUser(userId)
 	if err != nil {
 		return entities.User{}
 	}
