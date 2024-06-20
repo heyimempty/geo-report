@@ -1,5 +1,5 @@
 import logo from './../../img/logo/geo_report_no_text.png'
-import { Container, Row, Col, Button, Form, Nav, Navbar, NavDropdown, Offcanvas } from 'react-bootstrap';
+import { Container, Navbar, Offcanvas } from 'react-bootstrap';
 import React, { useState } from 'react';
 import home from './../../img/icons/home.svg'
 import issues from './../../img/icons/issues.svg'
