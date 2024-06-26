@@ -2,20 +2,23 @@ package config
 
 import (
 	"os"
-
 	"github.com/joho/godotenv"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
-
 	"geo_report_api/model"
 )
 
 var Db *gorm.DB
 
 func ConnectDB() {
+
 	err := godotenv.Load()
-	if err != nil {
-		panic("Error loading .env file")
+
+	if os.Getenv("DB_USERNAME") == "" {
+		// Load from .env file (local development)
+		if err != nil {
+			panic("Error loading .env file")
+		}
 	}
 
 	dbUser := os.Getenv("DB_USERNAME")
@@ -23,6 +26,7 @@ func ConnectDB() {
 	dbHost := os.Getenv("DB_HOST")
 	dbPort := os.Getenv("DB_PORT")
 	dbDatabase := os.Getenv("DB_DATABASE")
+
 
 	dsn := "host=" + dbHost + " user=" + dbUser + " password=" + dbPass + " dbname=" + dbDatabase + " port=" + dbPort + " sslmode=disable"
 
